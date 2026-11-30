@@ -9,13 +9,13 @@ Task: `docs/task.pdf` (Lab 3, geo time-series). Scenario: **hourly NO2 forecasti
 - Only 2024 is used (~440 MB, full year = all seasons; all years together are ~7 GB).
 - Target **NO2**: 24 stations, 8784 hourly values each, no gaps (≈1.2 % were already gap-filled by the authors).
   Station mean NO2 ranges 11 (El Pardo, forest) to 31 µg/m³ (Plaza Elíptica, traffic hub).
-- H3 resolution check (stations → cells, neighbours that also hold a station):
+- H3 resolution check (stations → cells; cells whose ring holds another station cell):
 
   | res | edge km | cells | with ring-1 neighbour | with ring-2 neighbour |
   |----:|--------:|------:|----------------------:|----------------------:|
-  | 6   | 3.7     | 9     | 24                    | 24                    |
-  | 7   | 1.4     | 21    | 20                    | 23                    |
-  | 8   | 0.5     | 23    | 4                     | 10                    |
+  | 6   | 3.7     | 9     | 9                     | 9                     |
+  | 7   | 1.4     | 21    | 17                    | 20                    |
+  | 8   | 0.5     | 23    | 4                     | 9                     |
 
   **Res 7 chosen**: keeps stations almost one-per-cell (res 6 merges 2–5 stations, losing local signal),
   while ring 1/2 neighbours still exist (res 8 leaves most cells isolated). 1.4 km edge ≈ urban station footprint.
