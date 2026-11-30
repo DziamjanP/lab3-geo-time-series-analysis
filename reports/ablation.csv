@@ -1,5 +1,5 @@
 features,RMSE,MAE,R2
-all features,7.748,5.379,0.882
-no neighbour lags,7.9,5.49,0.877
-no own lags,10.751,7.727,0.773
-no lags at all,19.981,14.957,0.215
+all features,7.724,5.37,0.883
+no neighbour lags,7.918,5.498,0.877
+no own lags,10.723,7.711,0.774
+no lags at all,20.032,15.036,0.211

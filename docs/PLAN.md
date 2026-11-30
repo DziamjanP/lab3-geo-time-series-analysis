@@ -27,7 +27,7 @@ Task: `docs/task.pdf` (Lab 3, geo time-series). Scenario: **hourly NO2 forecasti
 1. [x] Download script (`geots/data.py`), data → `./data` (gitignored).
 2. [x] Grid: stations → H3 res 7, mean NO2 per cell-hour, reindex full hourly range (fill gaps).
 3. [x] Distance features (haversine) to dataset stations: centre (Plaza del Carmen), airport (Barajas Pueblo),
-   nearest park (Retiro / Casa de Campo), nearest road hub (Plaza Elíptica / Villaverde / Vallecas).
+   nearest park (Retiro / Casa de Campo), road hub (Plaza Elíptica).
 4. [x] Calendar sin/cos (hour, weekday, month); own lags (1, 2, 3, 24, 168 h); rolling mean/std (6, 24 h) shifted by 1 h;
    ring-1 / ring-2 neighbour mean at t-1.
 5. [x] Validation: random split vs chronological split (last 20 %) vs held-out spatial cluster.
@@ -53,4 +53,6 @@ Task: `docs/task.pdf` (Lab 3, geo time-series). Scenario: **hourly NO2 forecasti
 - Points of interest switched from hand-picked coordinates to dataset stations; added road-hub distance
   (top NO2 stations before the test period). ρ = −0.56 with mean NO2, but metrics change ≤ 0.07 RMSE:
   static features only identify 21 cells, the lags already carry their level.
+- Road hub reduced to Plaza Elíptica only: Villaverde / Vallecas are residential districts, their high NO2
+  has no single clear source. ρ with mean NO2 drops to −0.35; metrics change ≤ 0.03 RMSE.
 - Done. Results and conclusion in `README.md`.

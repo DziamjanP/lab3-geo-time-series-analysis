@@ -1,22 +1,22 @@
 h3,name,MAE,bias,mean_NO2
-87390cb51ffffff,Barajas Pueblo,7.498,0.219,37.788
-87390cb53ffffff,Urb. Embajada,6.5,-1.981,30.349
-87390ca24ffffff,Ramón y Cajal,6.404,-0.354,36.812
-87390cb52ffffff,Juan Carlos I,6.215,0.8,27.104
-87390ca31ffffff,Vallecas,6.185,0.487,40.166
-87390ca00ffffff,Ensanche de Vallecas,6.055,0.141,38.168
-87390ca36ffffff,Plaza Elíptica,6.012,-0.561,44.845
-87390ca22ffffff,Moratalaz,5.616,0.467,35.388
-87390cb89ffffff,Villaverde,5.613,0.393,42.352
-87390ca26ffffff,Escuelas Aguirre,5.56,-1.368,41.049
-87390cb0effffff,Barrio del Pilar,5.478,-0.2,34.934
-87390cb09ffffff,Sanchinarro,5.295,-0.082,29.241
-87390cba9ffffff,Farolillo,5.109,0.869,35.821
-87390cb0affffff,Plaza Castilla,4.949,0.933,31.447
-87390cb0cffffff,Tres Olivos,4.784,-0.15,28.838
-87390cb1bffffff,"Plaza de España, Plaza del Carmen",4.741,-0.152,36.149
-87390cbadffffff,Casa de Campo,4.72,0.129,24.61
-87390cb19ffffff,"Cuatro Caminos, Castellana",4.69,0.35,32.824
-87390ca25ffffff,Arturo Soria,4.409,2.031,24.444
-87390ca35ffffff,"Méndez Álvaro, Parque del Retiro",4.144,-0.581,28.263
-87390cb04ffffff,El Pardo,2.988,0.509,13.045
+87390cb51ffffff,Barajas Pueblo,7.502,0.148,37.788
+87390cb53ffffff,Urb. Embajada,6.462,-1.973,30.349
+87390ca24ffffff,Ramón y Cajal,6.413,-0.24,36.812
+87390cb52ffffff,Juan Carlos I,6.196,0.749,27.104
+87390ca31ffffff,Vallecas,6.116,0.123,40.166
+87390ca00ffffff,Ensanche de Vallecas,6.047,0.189,38.168
+87390ca36ffffff,Plaza Elíptica,5.934,-0.693,44.845
+87390ca22ffffff,Moratalaz,5.641,0.508,35.388
+87390cb89ffffff,Villaverde,5.542,0.055,42.352
+87390ca26ffffff,Escuelas Aguirre,5.531,-1.209,41.049
+87390cb0effffff,Barrio del Pilar,5.473,-0.104,34.934
+87390cb09ffffff,Sanchinarro,5.281,-0.023,29.241
+87390cb0affffff,Plaza Castilla,4.98,1.142,31.447
+87390cba9ffffff,Farolillo,4.978,0.645,35.821
+87390cb0cffffff,Tres Olivos,4.794,-0.118,28.838
+87390cb1bffffff,"Plaza de España, Plaza del Carmen",4.762,-0.205,36.149
+87390cbadffffff,Casa de Campo,4.697,0.16,24.61
+87390cb19ffffff,"Cuatro Caminos, Castellana",4.682,0.57,32.824
+87390ca25ffffff,Arturo Soria,4.537,2.279,24.444
+87390ca35ffffff,"Méndez Álvaro, Parque del Retiro",4.172,-0.552,28.263
+87390cb04ffffff,El Pardo,3.036,0.649,13.045

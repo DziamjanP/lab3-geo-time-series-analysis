@@ -12,7 +12,7 @@ POIS = {  # points of interest = dataset stations
     "center": ["Plaza del Carmen"],  # closest to Puerta del Sol
     "airport": ["Barajas Pueblo"],
     "park": ["Parque del Retiro", "Casa de Campo"],
-    "road_hub": ["Plaza Elíptica", "Villaverde", "Vallecas"],  # top NO2 before the test period, besides the airport
+    "road_hub": ["Plaza Elíptica"],  # A-42 / M-30 junction and bus interchange
 }
 
 GROUPS = {
