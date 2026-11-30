@@ -46,4 +46,5 @@ Task: `docs/task.pdf` (Lab 3, geo time-series). Scenario: **hourly NO2 forecasti
 - Errors: highest in the airport cluster (Barajas Pueblo MAE 7.5), lowest at El Pardo (3.0).
   The forecast reacts to spikes ~1 h late (persistence).
 - Maps are interactive plotly HTML (`reports/`); no Chrome on the machine for static PNG export.
+- Maps mark the distance-feature points (Puerta del Sol, Barajas airport, Retiro, Casa de Campo) with a legend.
 - Done. Results and conclusion in `README.md`.

@@ -9,9 +9,9 @@ CLUSTER_RES = 5  # parent cells used as spatial clusters
 LAGS = [1, 2, 3, 24, 168]
 WINDOWS = [6, 24]
 POIS = {
-    "center": [(40.4169, -3.7035)],  # Puerta del Sol
-    "airport": [(40.4936, -3.5668)],  # Barajas
-    "park": [(40.4153, -3.6845), (40.4170, -3.7590)],  # Retiro, Casa de Campo
+    "center": {"Puerta del Sol": (40.4169, -3.7035)},
+    "airport": {"Barajas airport": (40.4936, -3.5668)},
+    "park": {"Retiro park": (40.4153, -3.6845), "Casa de Campo park": (40.4170, -3.7590)},
 }
 
 GROUPS = {
@@ -45,7 +45,7 @@ def cell_table(stations: pd.DataFrame) -> pd.DataFrame:
     cells["lat"], cells["lon"] = zip(*cells.h3.map(h3.cell_to_latlng))
     cells["cluster"] = cells.h3.map(lambda c: h3.cell_to_parent(c, CLUSTER_RES))
     for poi, points in POIS.items():
-        dists = [haversine_km(cells.lat, cells.lon, lat, lon) for lat, lon in points]
+        dists = [haversine_km(cells.lat, cells.lon, lat, lon) for lat, lon in points.values()]
         cells[f"dist_{poi}_km"] = np.min(dists, axis=0)
     return cells
 
