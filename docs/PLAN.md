@@ -47,4 +47,6 @@ Task: `docs/task.pdf` (Lab 3, geo time-series). Scenario: **hourly NO2 forecasti
   The forecast reacts to spikes ~1 h late (persistence).
 - Maps are interactive plotly HTML (`reports/`); no Chrome on the machine for static PNG export.
 - Maps mark the distance-feature points (Puerta del Sol, Barajas airport, Retiro, Casa de Campo) with a legend.
+- Checked the distance hypotheses: weak link with mean NO2 (|ρ| ≤ 0.2); centre cell is average.
+  Cell MAE follows the NO2 level (ρ = 0.57); the airport zone is the only POI area with excess error. Docs corrected.
 - Done. Results and conclusion in `README.md`.

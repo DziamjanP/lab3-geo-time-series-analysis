@@ -25,8 +25,10 @@ uv run jupyter lab      # notebooks/01..04
 
 - **H3 resolution 7** (edge ≈ 1.4 km): 24 stations → 21 cells, 17 have a station cell in ring 1.
   Res 6 merges up to 5 stations into one cell; at res 8 most cells have no neighbours.
-- **Distance features** (haversine): Puerta del Sol (traffic in the centre), Barajas airport (aircraft emissions),
-  nearest large park — Retiro / Casa de Campo (green areas dilute NO2).
+- **Distance features** (haversine) to hand-picked landmark coordinates (not part of the dataset), as hypotheses:
+  Puerta del Sol (traffic in the centre), Barajas airport (aircraft emissions), nearest large park — Retiro / Casa de Campo
+  (green areas dilute NO2). The data supports them only weakly (Spearman |ρ| ≤ 0.2 with mean NO2 per cell):
+  the centre cell is average, the highest NO2 is at southern road hubs, so the distances get < 1 % of the importance.
 - **Features**: sin/cos of hour, weekday, month; lags 1, 2, 3, 24, 168 h; rolling mean/std over 6 and 24 h ending at *t-1*;
   mean NO2 at *t-1* in ring-1 and ring-2 neighbour cells.
 - **Validation** (20 % test): random rows; chronological (test 21 Oct – 31 Dec);
@@ -49,7 +51,9 @@ Lag ablation (LightGBM, chronological): all 7.74 RMSE · no neighbour lags 7.92 
   Chronological R² looks high only because the winter test period has higher variance; RMSE/MAE are worse.
 - Spatial hold-out is the hardest: the airport zone has its own emission pattern.
 - LightGBM beats Ridge everywhere. `lag_1` dominates; neighbour lags add a small gain.
-- Largest errors: north-east airport cells (flight/motorway spikes), then busy traffic hubs; smallest at El Pardo (forest).
+- Errors grow with the NO2 level (Spearman ρ = 0.57 between cell MAE and mean NO2): road hubs (Ramón y Cajal, Vallecas,
+  Plaza Elíptica) are high, El Pardo (clean forest station) is lowest. The airport cells stand out beyond that
+  (Urb. Embajada, Juan Carlos I: below-average NO2 but top-4 MAE). Centre and park cells are below the median error.
 
 ## Conclusion
 
