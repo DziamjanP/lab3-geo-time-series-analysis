@@ -1,7 +1,7 @@
 split,model,RMSE,MAE,R2
-random,Ridge,7.715,5.004,0.85
-random,LightGBM,6.687,4.236,0.887
-chronological,Ridge,8.435,6.012,0.86
-chronological,LightGBM,7.735,5.375,0.882
-spatial,Ridge,9.039,5.843,0.79
-spatial,LightGBM,8.612,5.425,0.809
+random,Ridge,7.708,5.006,0.85
+random,LightGBM,6.702,4.248,0.887
+chronological,Ridge,8.423,5.998,0.86
+chronological,LightGBM,7.748,5.379,0.882
+spatial,Ridge,9.008,5.912,0.791
+spatial,LightGBM,8.628,5.455,0.809

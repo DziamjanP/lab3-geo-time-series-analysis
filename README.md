@@ -25,10 +25,13 @@ uv run jupyter lab      # notebooks/01..04
 
 - **H3 resolution 7** (edge ≈ 1.4 km): 24 stations → 21 cells, 17 have a station cell in ring 1.
   Res 6 merges up to 5 stations into one cell; at res 8 most cells have no neighbours.
-- **Distance features** (haversine) to hand-picked landmark coordinates (not part of the dataset), as hypotheses:
-  Puerta del Sol (traffic in the centre), Barajas airport (aircraft emissions), nearest large park — Retiro / Casa de Campo
-  (green areas dilute NO2). The data supports them only weakly (Spearman |ρ| ≤ 0.2 with mean NO2 per cell):
-  the centre cell is average, the highest NO2 is at southern road hubs, so the distances get < 1 % of the importance.
+- **Distance features** (haversine) to dataset stations as points of interest, each a hypothesis:
+  centre — Plaza del Carmen, next to Puerta del Sol (traffic); airport — Barajas Pueblo (aircraft emissions);
+  nearest park — Parque del Retiro / Casa de Campo (green areas dilute NO2); nearest road hub — Plaza Elíptica /
+  Villaverde / Vallecas (highest NO2 before the test period, besides the airport).
+  Only the road-hub distance tracks mean NO2 per cell (Spearman ρ = −0.56, partly by construction; others |ρ| ≤ 0.13).
+  Adding it changed no metric by more than 0.07 RMSE: the 21 cells are already told apart by the other features,
+  and the lags carry each cell's level, so all distances together get < 1 % of the importance.
 - **Features**: sin/cos of hour, weekday, month; lags 1, 2, 3, 24, 168 h; rolling mean/std over 6 and 24 h ending at *t-1*;
   mean NO2 at *t-1* in ring-1 and ring-2 neighbour cells.
 - **Validation** (20 % test): random rows; chronological (test 21 Oct – 31 Dec);
@@ -38,14 +41,14 @@ uv run jupyter lab      # notebooks/01..04
 
 | split | model | RMSE | MAE | R² |
 |---|---|---:|---:|---:|
-| random | Ridge | 7.72 | 5.00 | 0.850 |
-| random | LightGBM | 6.69 | 4.24 | 0.887 |
-| chronological | Ridge | 8.44 | 6.01 | 0.860 |
-| chronological | LightGBM | 7.74 | 5.38 | 0.882 |
-| spatial | Ridge | 9.04 | 5.84 | 0.790 |
-| spatial | LightGBM | 8.61 | 5.43 | 0.809 |
+| random | Ridge | 7.71 | 5.01 | 0.850 |
+| random | LightGBM | 6.70 | 4.25 | 0.887 |
+| chronological | Ridge | 8.42 | 6.00 | 0.860 |
+| chronological | LightGBM | 7.75 | 5.38 | 0.882 |
+| spatial | Ridge | 9.01 | 5.91 | 0.791 |
+| spatial | LightGBM | 8.63 | 5.46 | 0.809 |
 
-Lag ablation (LightGBM, chronological): all 7.74 RMSE · no neighbour lags 7.92 · no own lags 10.77 · no lags 19.94.
+Lag ablation (LightGBM, chronological): all 7.75 RMSE · no neighbour lags 7.90 · no own lags 10.75 · no lags 19.98.
 
 - Random split is optimistic: temporally autocorrelated neighbours of each test hour are in training.
   Chronological R² looks high only because the winter test period has higher variance; RMSE/MAE are worse.
@@ -53,7 +56,8 @@ Lag ablation (LightGBM, chronological): all 7.74 RMSE · no neighbour lags 7.92 
 - LightGBM beats Ridge everywhere. `lag_1` dominates; neighbour lags add a small gain.
 - Errors grow with the NO2 level (Spearman ρ = 0.57 between cell MAE and mean NO2): road hubs (Ramón y Cajal, Vallecas,
   Plaza Elíptica) are high, El Pardo (clean forest station) is lowest. The airport cells stand out beyond that
-  (Urb. Embajada, Juan Carlos I: below-average NO2 but top-4 MAE). Centre and park cells are below the median error.
+  (Urb. Embajada, Juan Carlos I: below-average NO2 but top-4 MAE). Centre and park cells are below the median error;
+  road hubs are high only through their level.
 
 ## Conclusion
 

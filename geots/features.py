@@ -8,10 +8,11 @@ RES = 7  # ~1.4 km edge: about one station per cell, neighbours still present
 CLUSTER_RES = 5  # parent cells used as spatial clusters
 LAGS = [1, 2, 3, 24, 168]
 WINDOWS = [6, 24]
-POIS = {
-    "center": {"Puerta del Sol": (40.4169, -3.7035)},
-    "airport": {"Barajas airport": (40.4936, -3.5668)},
-    "park": {"Retiro park": (40.4153, -3.6845), "Casa de Campo park": (40.4170, -3.7590)},
+POIS = {  # points of interest = dataset stations
+    "center": ["Plaza del Carmen"],  # closest to Puerta del Sol
+    "airport": ["Barajas Pueblo"],
+    "park": ["Parque del Retiro", "Casa de Campo"],
+    "road_hub": ["Plaza Elíptica", "Villaverde", "Vallecas"],  # top NO2 before the test period, besides the airport
 }
 
 GROUPS = {
@@ -37,6 +38,12 @@ def to_grid(stations: pd.DataFrame) -> pd.DataFrame:
     return wide.asfreq("h").interpolate(limit_direction="both")
 
 
+def poi_points(stations: pd.DataFrame) -> pd.DataFrame:
+    st = stations.drop_duplicates("sensor_id").set_index("sensor_name")
+    rows = [(poi, name, st.lat[name], st.lon[name]) for poi, names in POIS.items() for name in names]
+    return pd.DataFrame(rows, columns=["poi", "name", "lat", "lon"])
+
+
 def cell_table(stations: pd.DataFrame) -> pd.DataFrame:
     """Static per-cell attributes: centre, names, cluster and distances to POIs."""
     st = stations.drop_duplicates("sensor_id")
@@ -44,8 +51,8 @@ def cell_table(stations: pd.DataFrame) -> pd.DataFrame:
     cells = st.groupby("h3").sensor_name.agg(", ".join).rename("name").reset_index()
     cells["lat"], cells["lon"] = zip(*cells.h3.map(h3.cell_to_latlng))
     cells["cluster"] = cells.h3.map(lambda c: h3.cell_to_parent(c, CLUSTER_RES))
-    for poi, points in POIS.items():
-        dists = [haversine_km(cells.lat, cells.lon, lat, lon) for lat, lon in points.values()]
+    for poi, points in poi_points(stations).groupby("poi"):
+        dists = [haversine_km(cells.lat, cells.lon, lat, lon) for lat, lon in zip(points.lat, points.lon)]
         cells[f"dist_{poi}_km"] = np.min(dists, axis=0)
     return cells
 
