@@ -24,17 +24,26 @@ Task: `docs/task.pdf` (Lab 3, geo time-series). Scenario: **hourly NO2 forecasti
 
 ## Steps
 
-1. [ ] Download script (`geots/data.py`), data → `./data` (gitignored).
-2. [ ] Grid: stations → H3 res 7, mean NO2 per cell-hour, reindex full hourly range (fill gaps).
-3. [ ] Distance features (haversine): city centre (Puerta del Sol), Barajas airport, nearest big park (Retiro / Casa de Campo).
-4. [ ] Calendar sin/cos (hour, weekday, month); own lags (1, 2, 3, 24, 168 h); rolling mean/std (6, 24 h) shifted by 1 h;
+1. [x] Download script (`geots/data.py`), data → `./data` (gitignored).
+2. [x] Grid: stations → H3 res 7, mean NO2 per cell-hour, reindex full hourly range (fill gaps).
+3. [x] Distance features (haversine): city centre (Puerta del Sol), Barajas airport, nearest big park (Retiro / Casa de Campo).
+4. [x] Calendar sin/cos (hour, weekday, month); own lags (1, 2, 3, 24, 168 h); rolling mean/std (6, 24 h) shifted by 1 h;
    ring-1 / ring-2 neighbour mean at t-1.
-5. [ ] Validation: random split vs chronological split (last 20 %) vs held-out spatial cluster.
-6. [ ] Models: Ridge (scaled) and LightGBM on the same splits → metrics table (RMSE, MAE, R²).
-7. [ ] Feature importance + ablation of lag groups (own lags, neighbour lags).
-8. [ ] Maps: mean NO2 per hexagon, MAE per hexagon; explain worst zones.
-9. [ ] Notebooks for each stage, `main.py` runs everything, README with results & conclusion.
+5. [x] Validation: random split vs chronological split (last 20 %) vs held-out spatial cluster.
+6. [x] Models: Ridge (scaled) and LightGBM on the same splits → metrics table (RMSE, MAE, R²).
+7. [x] Feature importance + ablation of lag groups (own lags, neighbour lags).
+8. [x] Maps: mean NO2 per hexagon, MAE per hexagon; explain worst zones.
+9. [x] Notebooks for each stage, `main.py` runs everything, README with results & conclusion.
 
 ## Log
 
 - Explored 2024 file, chose target / resolution / clusters (above).
+- Features: 180,936 rows (21 cells × hours after the first week dropped for `lag_168`). Leak check passes.
+  4 of 21 cells have no ring-1 station → `ring1_mean` falls back to city mean (19 % of rows).
+- Metrics (RMSE, LightGBM): random 6.69 < chronological 7.74 < spatial 8.61. Ridge worse everywhere.
+  Chronological R² is inflated by higher test variance (std 22.6 vs 18.6 in train) — compare RMSE/MAE.
+- Ablation: own lags are the core (+39 % RMSE without them); neighbour lags give −2 % RMSE; no lags → R² 0.22.
+- Errors: highest in the airport cluster (Barajas Pueblo MAE 7.5), lowest at El Pardo (3.0).
+  The forecast reacts to spikes ~1 h late (persistence).
+- Maps are interactive plotly HTML (`reports/`); no Chrome on the machine for static PNG export.
+- Done. Results and conclusion in `README.md`.
